@@ -47,11 +47,11 @@ p{margin:0}
 .h-agua{position:absolute;inset:0;z-index:0}
 .h-agua canvas,.h-agua video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .h-cont{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,16px)}
-.h-peca{margin:0;height:max(240px,min(calc(100svh - var(--nav) - 10vh - 176px),900px));aspect-ratio:1/1;padding:9px;border:1px solid rgba(243,239,232,.22);background:#0b0d0f;box-shadow:0 30px 60px rgba(0,0,0,.6);animation:emerge 1.6s .1s var(--ease) both}
+.h-peca{margin:0;height:max(240px,min(calc(100svh - var(--nav) - 13vh - 176px),900px));aspect-ratio:1/1;padding:9px;border:1px solid rgba(243,239,232,.22);background:#0b0d0f;box-shadow:0 30px 60px rgba(0,0,0,.6);animation:emerge 1.6s .1s var(--ease) both}
 .h-peca img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes emerge{from{opacity:0;transform:translateY(14px) scale(.965);filter:blur(10px) brightness(.5)}to{opacity:1;transform:none;filter:none}}
 .h-nome{margin-top:-1vh}
-.h-nome img{height:min(10vh,140px);width:auto;max-width:86vw;animation:assina 1s .7s var(--ease) both}
+.h-nome img{height:min(13vh,160px);width:auto;max-width:86vw;animation:assina 1s .7s var(--ease) both}
 @keyframes assina{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .h-mote{text-wrap:balance;font:700 clamp(1rem,1.6vw,1.3rem)/1.2 var(--tit);font-stretch:118%;text-transform:uppercase;letter-spacing:.02em;animation:sobe .7s .85s var(--ease) both}
 .h-bts{animation:sobe .7s .9s var(--ease) both;margin-top:6px}
