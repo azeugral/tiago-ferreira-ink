@@ -2,7 +2,7 @@
 
 Prévia do site do Tiago Ferreira (@tiagoferreira_ink), tatuador em Grijó, Vila Nova de Gaia. PT-PT.
 
-Conceito: "A minha tinta, a tua história." "Tinta na água": a tinta das carpas koi dele, separada da pele, flutua inteira sobre água escura em tela cheia; a cada 5 s um anel parte de baixo da peça e a luz da água corre (WebGL no desktop, `img/agua.mp4` gravado do mesmo shader no celular). Assinatura vermelha e lettering "Estúdio de Tatuagem" vetorizados da fachada do estúdio.
+Conceito: "A minha tinta, a tua história." Foto real das carpas koi dele numa moldura fina, sobre água escura em tela cheia; a cada 5 s um anel parte de baixo da peça e a luz da água corre (WebGL no desktop, `img/agua.mp4` gravado do mesmo shader no celular). Assinatura vermelha e lettering "Estúdio de Tatuagem" vetorizados da fachada do estúdio.
 
 ## CONFIRMAR
 - WhatsApp 913 920 461 (tirado de legendas de 2021–2022).

@@ -1,4 +1,4 @@
-/* Hero "tinta na água": a peça das carpas (tinta tirada da pele) boia num lago escuro.
+/* Hero: água escura em tela cheia por trás da foto real das carpas koi.
    A água é um shader de página inteira, periódico em 5 s: luz fria a ondular e um anel
    que sai de baixo da peça a cada ciclo. Ao abrir, a superfície vem agitada e acalma em 2,6 s.
    Desktop: WebGL ao vivo. Celular: MP4 em loop gravado deste shader; se o play() falhar, WebGL. */
