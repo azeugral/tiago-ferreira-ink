@@ -14,9 +14,9 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-koi.webp" as="image" media="(min-width:761px)">
-<link rel="preload" href="img/hero-koi-720.webp" as="image" media="(max-width:760px)">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="preload" href="img/koi-tinta.webp" as="image" media="(min-width:761px)">
+<link rel="preload" href="img/koi-tinta-720.webp" as="image" media="(max-width:760px)">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 
@@ -34,17 +34,13 @@
 
 <main>
 <section class="hero" id="topo">
-  <h1 class="h-nome"><img src="img/assinatura.svg" alt="Tiago Ferreira" width="640" height="257"></h1>
-  <div class="h-meio">
-    <p class="h-lado h-esq">Oriental<br>Neo Traditional<br>Old School<br>Blackwork</p>
-    <figure class="h-arte" id="hArte">
-      <img class="h-img" src="img/hero-koi.webp" srcset="img/hero-koi-720.webp 720w, img/hero-koi.webp 1440w" sizes="(max-width:760px) 80vw, 40vw" alt="Carpas koi tatuadas do ombro ao peito, por Tiago Ferreira" width="1440" height="1800">
-    </figure>
-    <p class="h-lado h-dir">Mangas, peitos<br>e costas<br>100% personalizados</p>
+  <div class="h-agua" id="hAgua" aria-hidden="true"></div>
+  <div class="h-cont">
+    <figure class="h-peca" id="hPeca"><img src="img/koi-tinta.webp" srcset="img/koi-tinta-720.webp 720w, img/koi-tinta.webp 1200w" sizes="(max-width:760px) 86vw, 60vh" alt="Carpas koi tatuadas do ombro ao peito, por Tiago Ferreira" width="1200" height="1241"></figure>
+    <h1 class="h-nome"><img src="img/assinatura.svg" alt="Tiago Ferreira" width="640" height="257"></h1>
+    <p class="h-mote">A minha tinta, a tua história.</p>
+    <div class="bts h-bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
   </div>
-  <p class="h-mote">A minha tinta, a tua história.</p>
-  <p class="h-local">Grijó · Vila Nova de Gaia · Porto</p>
-  <div class="bts h-bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
 </section>
 
 <section class="sec" id="trabalhos">
@@ -186,7 +182,7 @@
 </div>
 
 <script src="js/obras.js?v=1"></script>
-<script src="js/hero.js?v=1"></script>
+<script src="js/hero.js?v=2"></script>
 <script src="js/main.js?v=1"></script>
 </body>
 </html>

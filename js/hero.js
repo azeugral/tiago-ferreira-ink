@@ -1,97 +1,96 @@
-/* Hero "lago que acalma": as carpas koi reais do Tiago aparecem debaixo de água;
-   a superfície ondula a partir de uma gota e acalma em ~2,6 s até a pele ficar nítida e parada.
-   Desktop: WebGL ao vivo. Celular: MP4 gravado do mesmo shader; se o play() falhar, shader a partir do pôster. */
+/* Hero "tinta na água": a peça das carpas (tinta tirada da pele) boia num lago escuro.
+   A água é um shader de página inteira, periódico em 5 s: luz fria a ondular e um anel
+   que sai de baixo da peça a cada ciclo. Ao abrir, a superfície vem agitada e acalma em 2,6 s.
+   Desktop: WebGL ao vivo. Celular: MP4 em loop gravado deste shader; se o play() falhar, WebGL. */
 (function () {
-  var fig = document.getElementById('hArte'); if (!fig) return;
-  var img = fig.querySelector('.h-img');
-  var DUR = 2.6;
+  var box = document.getElementById('hAgua'), peca = document.getElementById('hPeca');
+  if (!box) return;
+  var CIC = 5, INTRO = 2.6;
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rec = /[?&]rec\b/.test(location.search);
-  if (reduz && !rec) return;
 
   var FS = [
     'precision highp float;',
-    'uniform sampler2D u_t;uniform float u_time,u_a;varying vec2 v;',
-    'float h(vec2 p,float t){',
-    ' vec2 c=vec2(.58,.36);float d=length((p-c)*vec2(1.,1.25));',
-    ' float ring=sin(d*30.-t*6.)*exp(-d*3.)*smoothstep(0.,.08,t*.32-d*.0+.02);',
-    ' float w=sin(p.x*8.+t*1.6)*.5+sin(p.y*12.-t*2.2+p.x*4.)*.35+sin((p.x+p.y)*22.+t*3.1)*.18;',
-    ' return ring*.8+w*.45;}',
+    'uniform vec2 u_res,u_c;uniform float u_r,u_t,u_a;',
+    '#define TAU 6.2831853',
+    'float ondas(vec2 p,float ph){',
+    ' return sin(p.x*5.3+p.y*1.7+ph)*.5+sin(p.y*7.1-p.x*2.3-ph*2.)*.32+sin((p.x-p.y)*11.+ph*3.)*.18+sin(length(p-vec2(.3,.8))*16.-ph*2.)*.12;}',
     'void main(){',
-    ' vec2 p=v;float A=u_a;float e=.002;',
-    ' float hx=h(p+vec2(e,0.),u_time)-h(p-vec2(e,0.),u_time);',
-    ' float hy=h(p+vec2(0.,e),u_time)-h(p-vec2(0.,e),u_time);',
-    ' vec2 n=vec2(hx,hy)/(2.*e);',
-    ' vec2 uv=clamp(p+n*.0026*A,.001,.999);',
-    ' vec3 col=texture2D(u_t,vec2(uv.x,1.-uv.y)).rgb;',
-    ' float c1=h(p*1.6+vec2(.3,.1),u_time*1.25);',
-    ' float caus=pow(max(0.,1.-abs(c1)*1.6),5.);',
-    ' col*=mix(1.,.7,A);',
-    ' col=mix(col,col*vec3(.7,.86,1.08)+vec3(.0,.02,.05),A*.85);',
-    ' col+=vec3(.8,.9,1.)*caus*.18*A;',
-    ' float sp=pow(max(0.,n.x*.03-n.y*.02),2.)*A;col+=sp*.5;',
+    ' vec2 fc=gl_FragCoord.xy;vec2 p=fc/u_res.y;float ph=u_t/' + CIC + '.*TAU;',
+    ' float A=u_a;',
+    ' vec2 q=p+vec2(sin(p.y*3.+ph)*.012,cos(p.x*2.+ph)*.012)*(1.+A*4.);',
+    ' float h=ondas(q*2.2,ph)+A*sin(length(fc-u_c)/u_res.y*38.-u_t*7.)*.8;',
+    ' float e=.004;float hx=ondas((q+vec2(e,0.))*2.2,ph)-ondas((q-vec2(e,0.))*2.2,ph);',
+    ' float l=pow(max(0.,1.-abs(h)*1.35),7.);',
+    ' vec2 uv=fc/u_res;float vig=smoothstep(1.15,.25,length((uv-.5)*vec2(1.25,1.)));',
+    ' vec3 fundo=mix(vec3(.022,.03,.036),vec3(.05,.075,.09),vig);',
+    ' vec3 col=fundo+vec3(.32,.48,.6)*l*(.11+A*.25)*vig+vec3(.5,.6,.7)*max(0.,hx)*.05*vig;',
+    // anel que sai de baixo da peça
+    ' float d=length(fc-u_c)/u_r;float f=fract(u_t/' + CIC + '.);',
+    ' float rr=.78+f*1.9;float anel=exp(-pow((d-rr)*9.,2.))*pow(1.-f,1.6)*smoothstep(.0,.08,f);',
+    ' float anel2=exp(-pow((d-rr+.16)*12.,2.))*pow(1.-f,2.)*smoothstep(.0,.1,f)*.5;',
+    ' col+=vec3(.55,.68,.78)*(anel+anel2)*.16;',
+    // sombra fria debaixo da peça + reflexo vermelho muito leve da assinatura
+    ' col*=1.-.45*exp(-pow(d*1.05,2.));',
+    ' col+=vec3(.5,.04,.06)*.05*exp(-pow((fc.y-(u_c.y-u_r*1.25))/(u_res.y*.12),2.))*exp(-pow((fc.x-u_c.x)/(u_res.x*.25),2.));',
+    ' float g=fract(sin(dot(fc,vec2(12.9898,78.233)))*43758.5453);col+=(g-.5)*.012;',
     ' gl_FragColor=vec4(col,1.);}'
   ].join('\n');
-  var VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}';
+  var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 
-  function shader(cb) {
+  function shader() {
     var cv = document.createElement('canvas');
-    var gl = cv.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: rec, antialias: false });
+    var gl = cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: rec });
     if (!gl) return false;
-    function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+    function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; }
     var pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
     gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
     gl.useProgram(pr);
-    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var la = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
-    var uT = gl.getUniformLocation(pr, 'u_time'), uA = gl.getUniformLocation(pr, 'u_a');
-    var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    var src = new Image(); src.decoding = 'async';
-    src.onload = function () {
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
-      function tam() {
-        var r = fig.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-        cv.width = Math.round((r.width - (rec ? 0 : 20)) * d); cv.height = Math.round(cv.width * 1.25);
-        if (rec) { cv.width = 720; cv.height = 900; }
-        gl.viewport(0, 0, cv.width, cv.height);
-      }
-      tam();
-      function desenha(t) {
-        var k = Math.min(t / DUR, 1), A = Math.pow(1 - k, 2.1);
-        gl.uniform1f(uT, t + .4); gl.uniform1f(uA, A); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      }
-      fig.appendChild(cv);
-      if (rec) { window.drawAt = desenha; window.cv = cv; desenha(0); window.pronto = true; return; }
-      var t0 = null, fim = false;
-      function loop(ts) {
-        if (t0 === null) t0 = ts;
-        var t = (ts - t0) / 1000;
-        desenha(t);
-        if (t < DUR + .1) requestAnimationFrame(loop);
-        else { fim = true; desenha(DUR + 1); }
-      }
-      desenha(0); img.style.opacity = '0';
+    var U = {}; ['u_res', 'u_c', 'u_r', 'u_t', 'u_a'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    var esc = 1;
+    function tam() {
+      var r = box.getBoundingClientRect();
+      esc = rec ? 2 : Math.min(devicePixelRatio || 1, 1.5);
+      cv.width = Math.round(r.width * esc); cv.height = Math.round(r.height * esc);
+      gl.viewport(0, 0, cv.width, cv.height);
+      var pp = peca.getBoundingClientRect();
+      gl.uniform2f(U.u_res, cv.width, cv.height);
+      gl.uniform2f(U.u_c, (pp.left + pp.width / 2 - r.left) * esc, cv.height - (pp.top + pp.height * .52 - r.top) * esc);
+      gl.uniform1f(U.u_r, Math.max(pp.width, pp.height) * .5 * esc);
+    }
+    function desenha(t, intro) {
+      var k = Math.min(intro / INTRO, 1);
+      gl.uniform1f(U.u_t, t); gl.uniform1f(U.u_a, Math.pow(1 - k, 2) * .9);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    box.appendChild(cv); tam();
+    if (rec) { window.drawAt = function (t) { desenha(t, 99); }; window.cv = cv; window.pronto = true; return true; }
+    addEventListener('resize', tam);
+    if (reduz) { desenha(1.2, 99); return true; }
+    var t0 = null, vis = true;
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) requestAnimationFrame(loop); }).observe(box);
+    function loop(ts) {
+      if (!vis) return;
+      if (t0 === null) t0 = ts;
+      var t = (ts - t0) / 1000; desenha(t, t);
       requestAnimationFrame(loop);
-      addEventListener('resize', function () { tam(); desenha(fim ? DUR + 1 : 0); });
-      cb && cb();
-    };
-    src.src = (innerWidth <= 760 && !rec) ? 'img/hero-koi-720.webp' : 'img/hero-koi.webp';
+    }
+    requestAnimationFrame(loop);
     return true;
   }
 
   if (rec || innerWidth > 760) { shader(); return; }
-  // celular: vídeo gravado do shader
   var vd = document.createElement('video');
-  vd.muted = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.setAttribute('muted', '');
-  vd.preload = 'auto'; vd.poster = 'img/hero-koi-720.webp'; vd.src = 'img/hero-koi.mp4';
-  fig.appendChild(vd);
+  vd.muted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.setAttribute('muted', '');
+  vd.preload = 'auto'; vd.poster = 'img/agua-poster.jpg'; vd.src = 'img/agua.mp4';
+  box.appendChild(vd);
+  if (reduz) return;
   var p = vd.play();
   function cai() { vd.remove(); shader(); }
-  if (p && p.then) p.then(function () { img.style.opacity = '0'; }).catch(cai);
+  if (p && p.catch) p.catch(cai);
   vd.addEventListener('error', cai);
 })();
