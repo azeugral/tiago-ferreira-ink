@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tiago Ferreira · Tatuador em Grijó, Vila Nova de Gaia</title>
+<meta name="description" content="Tiago Ferreira, tatuador em Grijó, Vila Nova de Gaia (Porto). Oriental, Neo Traditional, Old School e Blackwork. Mangas, peitos e costas 100% personalizados.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0b0b">
+<meta property="og:title" content="Tiago Ferreira · Estúdio de Tatuagem">
+<meta property="og:description" content="A minha tinta, a tua história. Oriental e Neo Traditional em grande formato, em Grijó, Vila Nova de Gaia.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-koi.webp" as="image" media="(min-width:761px)">
+<link rel="preload" href="img/hero-koi-720.webp" as="image" media="(max-width:760px)">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="marca" href="#topo" aria-label="Início"><img src="img/estudio.svg" alt="Estúdio de Tatuagem" width="58" height="50"></a>
+  <nav class="links" id="links" aria-label="Secções">
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#disponiveis">Disponíveis</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#estudio">Estúdio</a>
+    <a class="bt bt-cor bt-nav" href="#marcar">Pedir orçamento</a>
+  </nav>
+  <button class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="links">Menu</button>
+</header>
+
+<main>
+<section class="hero" id="topo">
+  <h1 class="h-nome"><img src="img/assinatura.svg" alt="Tiago Ferreira" width="640" height="257"></h1>
+  <div class="h-meio">
+    <p class="h-lado h-esq">Oriental<br>Neo Traditional<br>Old School<br>Blackwork</p>
+    <figure class="h-arte" id="hArte">
+      <img class="h-img" src="img/hero-koi.webp" srcset="img/hero-koi-720.webp 720w, img/hero-koi.webp 1440w" sizes="(max-width:760px) 80vw, 40vw" alt="Carpas koi tatuadas do ombro ao peito, por Tiago Ferreira" width="1440" height="1800">
+    </figure>
+    <p class="h-lado h-dir">Mangas, peitos<br>e costas<br>100% personalizados</p>
+  </div>
+  <p class="h-mote">A minha tinta, a tua história.</p>
+  <p class="h-local">Grijó · Vila Nova de Gaia · Porto</p>
+  <div class="bts h-bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
+</section>
+
+<section class="sec" id="trabalhos">
+  <div class="cab rev">
+    <h2>Trabalhos</h2>
+    <p class="lead">Peças feitas no estúdio em Grijó, cada uma desenhada para um corpo só.</p>
+  </div>
+  <div class="filtros rev" role="tablist" aria-label="Filtrar por estilo">
+    <button class="on" data-f="todos">Todos</button>
+    <button data-f="cor">Oriental e cor</button>
+    <button data-f="preto">Blackwork e realismo</button>
+    <button data-f="fina">Fine line</button>
+  </div>
+  <div class="grade" id="grade"></div>
+  <div class="bts"><button class="bt bt-linha" id="verMais">Ver mais</button></div>
+</section>
+
+<section class="sec" id="disponiveis">
+  <div class="cab rev">
+    <h2>Desenhos disponíveis</h2>
+    <p class="lead">Desenhos meus, prontos a tatuar. Cada desenho só é tatuado uma vez.</p>
+  </div>
+  <div class="flash">
+    <article class="fl rev"><img src="img/flash/1.webp" alt="Dragão azul oriental" width="960" height="1200"><h3>Dragão azul</h3><p>Metade do braço · 200€ por sessão</p><button class="bt bt-linha" data-quero="Dragão azul (metade do braço, 200€ por sessão)">Quero este</button></article>
+    <article class="fl rev"><img src="img/flash/2.webp" alt="Máscara Hannya em preto e cinza" width="960" height="1200"><h3>Hannya</h3><p>Preto e cinza · metade do braço · 200€ por sessão</p><button class="bt bt-linha" data-quero="Hannya preto e cinza (metade do braço, 200€ por sessão)">Quero este</button></article>
+    <article class="fl rev"><img src="img/flash/3.webp" alt="Daruma vermelho com flores de cerejeira" width="960" height="1200"><h3>Daruma</h3><p>130€</p><button class="bt bt-linha" data-quero="Daruma (130€)">Quero este</button></article>
+    <article class="fl rev"><img src="img/flash/4.webp" alt="Carpa koi com ondas e folhas de ácer" width="960" height="1200"><h3>Koi</h3><p>130€</p><button class="bt bt-linha" data-quero="Koi (130€)">Quero este</button></article>
+  </div>
+  <p class="nota rev">Flash pequenos desde 40€. Reserva pelo formulário ou por mensagem com o nome do desenho.</p>
+</section>
+
+<section class="sec" id="cicatrizadas">
+  <div class="cab rev">
+    <h2>Cicatrizadas</h2>
+    <p class="lead">Como a tinta fica depois de sarar.</p>
+  </div>
+  <div class="cic">
+    <img class="rev" src="img/cic-07.webp" alt="Cigana com sol nascente, cicatrizada" width="720" height="900">
+    <img class="rev" src="img/cic-12.webp" alt="Leão nas costas, cicatrizado" width="720" height="900">
+    <img class="rev" src="img/cic-06.webp" alt="Retrato na moldura de rosa, cicatrizado" width="720" height="900">
+    <img class="rev" src="img/cic-14.webp" alt="Âncora com laço, cicatrizada" width="720" height="900">
+    <img class="rev" src="img/cic-05.webp" alt="Beija-flor com flor de cerejeira, cicatrizado" width="720" height="900">
+    <img class="rev" src="img/cic-02.webp" alt="Personagem de anime, cicatrizada" width="720" height="900">
+    <img class="rev" src="img/cic-13.webp" alt="Pequenas peças no braço, cicatrizadas" width="720" height="900">
+    <img class="rev" src="img/cic-01.webp" alt="Rosa e caveira no antebraço, cicatrizadas" width="720" height="900">
+  </div>
+</section>
+
+<section class="sec" id="sobre">
+  <div class="sobre">
+    <figure class="s-foto rev"><img src="img/tiago.webp" alt="Tiago Ferreira no estúdio" width="1080" height="1350"></figure>
+    <div class="s-txt rev">
+      <h2>Sobre o Tiago</h2>
+      <p>Sou o Tiago Ferreira, tatuador em Grijó, Vila Nova de Gaia. A minha especialidade é Oriental e Neo Traditional em grande formato, com projetos 100% personalizados, desenhados para o teu corpo e mais nenhum.</p>
+      <p>Aprendi sozinho, dentro de um estúdio, nos meus vinte e poucos anos. A tatuagem tirou-me muita coisa, mas deu-me algo que não tem preço: um propósito.</p>
+      <p>Uma peça grande nasce assim: projeto, fases e paciência. Mangas, peitos e costas são feitos por sessões, desenhados para acompanhar o movimento do corpo.</p>
+      <p class="s-nota">Artista patrocinado pela CNC Tattoo desde 2024.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="marcar">
+  <div class="cab rev">
+    <h2>Pedir orçamento</h2>
+    <p class="lead">Desenvolvo trabalhos exclusivos para cada cliente. Para o orçamento, preciso de quatro coisas:</p>
+  </div>
+  <div class="passos">
+    <div class="ps rev"><h3>A ideia</h3><p>O tema e o que a peça significa para ti.</p></div>
+    <div class="ps rev"><h3>O tamanho</h3><p>Em centímetros, mesmo que aproximado.</p></div>
+    <div class="ps rev"><h3>O local</h3><p>Zona do corpo, com uma foto do sítio.</p></div>
+    <div class="ps rev"><h3>Referências</h3><p>Fotos, tatuagens ou desenhos de que gostas.</p></div>
+  </div>
+  <form class="form rev" id="form" novalidate>
+    <label class="campo"><span>Nome</span><input name="nome" autocomplete="given-name" required></label>
+    <fieldset class="campo"><legend>Estilo</legend>
+      <div class="chips">
+        <label><input type="radio" name="estilo" value="Oriental" checked><span>Oriental</span></label>
+        <label><input type="radio" name="estilo" value="Neo Traditional"><span>Neo Traditional</span></label>
+        <label><input type="radio" name="estilo" value="Old School"><span>Old School</span></label>
+        <label><input type="radio" name="estilo" value="Blackwork"><span>Blackwork</span></label>
+        <label><input type="radio" name="estilo" value="Realismo preto e cinza"><span>Realismo</span></label>
+        <label><input type="radio" name="estilo" value="Fine line"><span>Fine line</span></label>
+        <label><input type="radio" name="estilo" value="Ainda não sei"><span>Ainda não sei</span></label>
+        <label><input type="radio" name="estilo" value="Outra ideia"><span>Outra ideia</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="campo"><legend>É uma cobertura?</legend>
+      <div class="chips">
+        <label><input type="radio" name="cob" value="Não" checked><span>Não</span></label>
+        <label><input type="radio" name="cob" value="Sim"><span>Sim</span></label>
+      </div>
+    </fieldset>
+    <div class="duas">
+      <label class="campo"><span>Zona do corpo</span><input name="zona" placeholder="Ex.: ombro e peito"></label>
+      <label class="campo"><span>Tamanho</span>
+        <select name="tamanho"><option>Até 10 cm</option><option selected>Médio (10 a 20 cm)</option><option>Grande (mais de 20 cm)</option><option>Manga, peito ou costas</option></select></label>
+    </div>
+    <label class="campo"><span>Conta a tua ideia</span><textarea name="ideia" id="ideia" rows="4" placeholder="Tema, referências, o que a peça significa para ti"></textarea></label>
+    <label class="campo"><span>Disponibilidade</span>
+      <select name="quando"><option>Indiferente</option><option>Dias úteis</option><option>Sábados</option><option>O mais cedo possível</option></select></label>
+    <p class="erro" id="erro" hidden>Escreve o teu nome para continuar.</p>
+    <button class="bt bt-cor bt-largo" type="submit">Enviar pelo WhatsApp</button>
+    <p class="f-nota">Abre o WhatsApp com a mensagem pronta. Depois é só juntar as fotos.</p>
+  </form>
+</section>
+
+<section class="sec" id="estudio">
+  <div class="cab rev">
+    <h2>Estúdio</h2>
+    <p class="lead">Loja de tatuagem e piercing. Atendimento presencial só com horário marcado.</p>
+  </div>
+  <div class="est">
+    <figure class="e-foto rev"><img src="img/fachada.webp" alt="Fachada do estúdio Tiago Ferreira em Grijó" width="1080" height="1350"></figure>
+    <div class="e-info rev">
+      <h3>Morada</h3>
+      <p>Rua de São Brás, n.º 30<br>4415-525 Grijó, Vila Nova de Gaia</p>
+      <h3>Horário</h3>
+      <p>Segunda a sábado, com marcação</p>
+      <h3>Contacto</h3>
+      <p><a href="https://wa.me/351913920461" target="_blank" rel="noopener">WhatsApp 913 920 461</a><br><a href="https://www.instagram.com/tiagoferreira_ink/" target="_blank" rel="noopener">@tiagoferreira_ink</a></p>
+      <div class="mapa"><iframe title="Mapa do estúdio" src="https://maps.google.com/maps?q=Rua%20de%20S%C3%A3o%20Br%C3%A1s%2030%2C%204415-525%20Grij%C3%B3&amp;z=16&amp;output=embed"></iframe></div>
+      <div class="bts"><a class="bt bt-linha" href="https://maps.google.com/?q=Rua+de+S%C3%A3o+Br%C3%A1s+30,+4415-525+Grij%C3%B3" target="_blank" rel="noopener">Abrir no mapa</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <img class="r-ass" src="img/assinatura.svg" alt="Tiago Ferreira" width="240" height="96">
+  <p>Estúdio de tatuagem e piercing · Grijó, Vila Nova de Gaia</p>
+  <p class="ass">Site por <a href="https://lrgz.com.br" target="_blank" rel="noopener">L R G Z</a></p>
+</footer>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" id="lbX" aria-label="Fechar">✕</button>
+  <button class="lb-n lb-p" id="lbP" aria-label="Anterior">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><button class="bt bt-cor" id="lbQuero">Quero uma assim</button></figcaption></figure>
+  <button class="lb-n lb-s" id="lbS" aria-label="Seguinte">›</button>
+</div>
+
+<script src="js/obras.js?v=1"></script>
+<script src="js/hero.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
