@@ -34,8 +34,8 @@ p{margin:0}
 .nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,40px);
   background:rgba(12,11,11,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color var(--t) var(--ease)}
 .nav.sol{border-bottom-color:var(--linha)}
-.marca{display:block;height:34px}
-.marca img{height:34px;width:auto}
+.marca{display:block;height:40px}
+.marca img{height:40px;width:auto}
 .links{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
 .links a:not(.bt){font:600 .82rem/1 var(--tit);font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink2);transition:color var(--t) var(--ease)}
 .links a:not(.bt):hover{color:var(--ink)}
@@ -159,7 +159,7 @@ section{scroll-margin-top:var(--nav)}
 /* responsivo */
 @media (max-width:900px){
   :root{--nav:60px}
-  .marca,.marca img{height:28px}
+  .marca,.marca img{height:34px}
   .menu-bt{display:block}
   .links{position:fixed;inset:var(--nav) 0 auto;flex-direction:column;gap:0;background:rgba(12,11,11,.97);border-bottom:1px solid var(--linha);padding:8px 20px 22px;display:none}
   .links.aberto{display:flex}
