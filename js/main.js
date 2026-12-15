@@ -2,6 +2,15 @@
   var d = document, WA = '351913920461';
   var OB = window.OBRAS || [];
 
+  /* hero: troca das tatuagens mais curtidas a cada 5 s, em fade */
+  var hp = d.querySelectorAll('#hPeca img'), hi = 0;
+  if (hp.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () {
+      if (d.hidden) return;
+      hp[hi].classList.remove('on'); hi = (hi + 1) % hp.length; hp[hi].classList.add('on');
+    }, 5000);
+  }
+
   /* nav */
   var nav = d.getElementById('nav'), links = d.getElementById('links'), mb = d.getElementById('menuBt');
   function sol() { nav.classList.toggle('sol', scrollY > 20); }
